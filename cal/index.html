@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Calculadora de Merma</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white text-center">
+<h3>Calculadora de Merma de Racimas</h3>
+</div>
+
+<div class="card-body">
+
+<div class="mb-3">
+<label class="form-label">Número de muestras</label>
+<input type="number" id="muestras" class="form-control">
+</div>
+
+<button class="btn btn-primary mb-3" onclick="crearMuestras()">Generar muestras</button>
+
+<div id="formulario"></div>
+
+<button class="btn btn-success mt-3" onclick="calcular()">Calcular Merma</button>
+
+<hr>
+
+<h4 id="promedio" class="text-center"></h4>
+
+</div>
+</div>
+</div>
+
+<script>
+
+function crearMuestras(){
+
+let cantidad = document.getElementById("muestras").value
+let contenedor = document.getElementById("formulario")
+
+contenedor.innerHTML=""
+
+for(let i=1;i<=cantidad;i++){
+
+contenedor.innerHTML += `
+<div class="card mb-3 p-3">
+
+<h5>Muestra ${i}</h5>
+
+<input type="number" step="any" class="form-control mb-2 pinzote" placeholder="Peso Pinzote">
+
+<input type="number" step="any" class="form-control mb-2 defectos" placeholder="Peso Defectos">
+
+<input type="number" step="any" class="form-control mb-2 racima" placeholder="Peso Racima">
+
+<p class="resultado text-success"></p>
+
+</div>
+`
+}
+
+}
+
+function calcular(){
+
+let pinzotes = document.querySelectorAll(".pinzote")
+let defectos = document.querySelectorAll(".defectos")
+let racimas = document.querySelectorAll(".racima")
+let resultados = document.querySelectorAll(".resultado")
+
+let suma = 0
+
+for(let i=0;i<pinzotes.length;i++){
+
+let p = parseFloat(pinzotes[i].value)
+let d = parseFloat(defectos[i].value)
+let r = parseFloat(racimas[i].value)
+
+let total = ((p + d) / r) * 100
+
+resultados[i].innerHTML = "Merma: " + total.toFixed(2) + "%"
+
+suma += total
+
+}
+
+let promedio = suma / pinzotes.length
+
+document.getElementById("promedio").innerHTML =
+"Promedio total de merma: " + promedio.toFixed(2) + "%"
+
+}
+
+</script>
+
+</body>
+</html>
